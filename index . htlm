@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAZO - Administration</title>
+<style>
+:root{--green:#16834b;--dark:#12643b;--light:#eaf6ef;--bg:#f4f7f5}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:#24352b}
+header{background:var(--green);color:white;padding:22px 18px}
+header h1{margin:0;font-size:27px}
+header p{margin:6px 0 0;font-size:14px}
+main{padding:18px;max-width:1000px;margin:auto}
+nav{display:flex;gap:8px;overflow:auto;padding:12px 0}
+nav button{border:0;background:white;padding:12px 15px;border-radius:9px;white-space:nowrap;color:var(--dark);font-weight:bold}
+nav button.active{background:var(--green);color:white}
+.panel{display:none;background:white;border-radius:12px;padding:18px;margin-top:10px;box-shadow:0 2px 8px #0000000d}
+.panel.active{display:block}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:12px}
+.card{background:var(--light);padding:17px;border-radius:10px}
+.card small{color:#52665a}
+.card strong{display:block;font-size:24px;margin-top:9px;color:var(--dark)}
+h2{color:var(--dark);font-size:20px}
+.note{color:#65746a;font-size:14px;line-height:1.5}
+</style>
+</head>
+<body>
+<header>
+<h1>FAZO</h1>
+<p>Tableau de bord — Administration</p>
+</header>
+<main>
+<nav>
+<button class="active" onclick="show('accueil',this)">Accueil</button>
+<button onclick="show('commandes',this)">Commandes</button>
+<button onclick="show('livreurs',this)">Livreurs</button>
+<button onclick="show('commercants',this)">Commerçants</button>
+<button onclick="show('finances',this)">Finances</button>
+</nav>
+<section id="accueil" class="panel active">
+<h2>Bienvenue dans FAZO</h2>
+<p class="note">Espace de gestion de votre application de livraison à Lomé.</p>
+<div class="cards">
+<div class="card"><small>Commandes</small><strong>0</strong></div>
+<div class="card"><small>Livreurs</small><strong>0</strong></div>
+<div class="card"><small>Commerçants</small><strong>0</strong></div>
+<div class="card"><small>Livraisons</small><strong>0</strong></div>
+</div>
+</section>
+<section id="commandes" class="panel">
+<h2>Gestion des commandes</h2>
+<p class="note">Les commandes réelles apparaîtront ici après la connexion à Supabase.</p>
+</section>
+<section id="livreurs" class="panel">
+<h2>Gestion des livreurs</h2>
+<p class="note">Suivi des candidatures, validation et disponibilité des livreurs.</p>
+</section>
+<section id="commercants" class="panel">
+<h2>Gestion des commerçants</h2>
+<p class="note">Gestion des boutiques et partenaires de FAZO.</p>
+</section>
+<section id="finances" class="panel">
+<h2>Finances et commissions</h2>
+<div class="cards">
+<div class="card"><small>Part du livreur</small><strong>70 %</strong></div>
+<div class="card"><small>Part de FAZO</small><strong>30 %</strong></div>
+</div>
+<p class="note">Les montants réels seront affichés après connexion à la base de données.</p>
+</section>
+</main>
+<script>
+function show(id,button){
+document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+button.classList.add('active');
+}
+</script>
+</body>
+</html>
